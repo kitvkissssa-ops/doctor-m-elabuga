@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Стоматологическая поликлиника «Доктор М» в Елабуге</title>
+  <meta name="description" content="Стоматологическая поликлиника «Доктор М» в Елабуге. График работы и телефоны записи на лечение зубов и к ортодонту.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Стоматологическая поликлиника «Доктор М» — Елабуга">
+  <meta property="og:description" content="Терапевтическая стоматология и ортодонтия. Елабуга, ул. Марджани, д. 2.">
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+  <style>
+    @font-face{font-family:Manrope;font-display:swap;src:url(assets/manrope-cyrillic.woff2) format('woff2');font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:Manrope;font-display:swap;src:url(assets/manrope-latin.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199}
+    @font-face {
+      font-family: 'Sofia Sans';
+      src: url(assets/sofia-latin.woff2) format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Sofia Sans';
+      src: url(assets/sofia-cyrillic.woff2) format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+      unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+    }
+    :root{--ink:#142737;--copy:#314c60;--teal:#006970;--navy:#16486c;--blue:#eaf3f7;--band:#d8e7f0;--rule:#d4e1e7;--white:#fff;--max:1280px}
+    .street-map { position:absolute; inset:0; background:transparent; }
+    .clinic-pin { background:var(--teal); border:3px solid white; border-radius:50% 50% 50% 0; transform:rotate(-45deg); width:32px; height:32px; box-shadow:0 2px 8px #17384066; }
+    .map-preview-pin { position:absolute; left:50%; top:50%; margin:-32px 0 0 -16px; }
+    .map-credit { position:absolute; bottom:0; right:0; background:white; padding:1px 5px; font:12px/1.5 Arial,sans-serif; }
+    .map-touch { position:absolute; top:10px; right:10px; z-index:800; min-height:44px; padding:6px 12px; background:white; color:var(--navy); border:1px solid var(--rule); border-radius:8px; }
+    .map [hidden] { display:none; }
+    .street-map.leaflet-container { font-family:inherit; }
+    .street-map .leaflet-popup-content { margin:12px 24px 12px 16px; }
+  </style>
+  <link rel="stylesheet" href="./assets/clinic.css">
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol> <symbol id="calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="M8 14h.01" />
+  <path d="M12 14h.01" />
+  <path d="M16 14h.01" />
+  <path d="M8 18h.01" />
+  <path d="M12 18h.01" />
+  <path d="M16 18h.01" /></symbol> <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol> <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <polyline points="12 6 12 12 16 14" /></symbol> <symbol id="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol> <symbol id="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol> <symbol id="navigation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11" /></symbol> <symbol id="tooth" viewBox="0 0 24 24"><path d="M12 5c-2.8-2.2-7.1-2.3-8.1 2.3-.7 3.5 1.3 5.7 2.2 8.6.5 1.8.8 4.6 2.5 4.6 1.7 0 1.1-5.8 3.4-5.8s1.7 5.8 3.4 5.8 2-2.8 2.5-4.6c.9-2.9 2.9-5.1 2.2-8.6C19.1 2.7 14.8 2.8 12 5Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 7c1.5 1.3 3 1.6 4 1.6S14.5 8.3 16 7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol> <symbol id="braces" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="13" width="13" height="22" rx="6"/><rect x="17" y="13" width="14" height="22" rx="6"/><rect x="31" y="13" width="13" height="22" rx="6"/><path d="M2 23h44"/><path d="M9 21h4v5H9zm13 0h4v5h-4zm13 0h4v5h-4z" fill="var(--blue)"/>
+  </symbol>
+  </svg>
+  <a class="skip" href="#main">К основному содержанию</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a href="#top" class="brand"><svg class="icon" aria-hidden="true"><use href="#tooth"/></svg>Доктор М</a>
+      <nav class="navlinks" aria-label="Разделы сайта">
+        <a href="#services">Услуги</a>
+        <a href="#about">О клинике</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn primary header-book" href="tel:+78555795729"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg>Записаться</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-photo real-photo"><img src="assets/clinic-entrance-1440.webp" srcset="assets/clinic-entrance-768.webp 768w, assets/clinic-entrance-1440.webp 899w" sizes="(max-width:760px) 100vw, 52vw" width="899" height="1599" alt="Вход в стоматологическую клинику «Доктор М» на улице Марджани" fetchpriority="high"></div>
+      <div class="shell">
+        <div class="hero-copy" data-reveal>
+          <h1 id="hero-title">Стоматология<br>«Доктор М»</h1>
+          <p class="hero-intro">Лечение зубов и ортодонтия</p>
+          <div class="hero-meta">
+            <a href="#contacts"><svg class="icon" aria-hidden="true"><use href="#map-pin"/></svg>Елабуга, ул. Марджани, 2</a>
+            <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Пн–пт: 09:00–18:00</span>
+          </div>
+          <a class="btn primary hero-book" href="tel:+78555795729"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg>Записаться на приём</a>
+          <p class="medical-warning">Имеются противопоказания. Необходима консультация специалиста</p>
+        </div>
+      </div>
+    </section>
+    <section class="services section" id="services" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="services-title" data-reveal>Услуги</h2>
+          <a class="textlink price-link" href="tel:+78555795729">Уточнить стоимость лечения <svg class="icon" aria-hidden="true"><use href="#phone"/></svg></a>
+        </div>
+        <div class="service-grid">
+        <article class="service-card" data-reveal>
+          <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#braces"/></svg></span>
+          <div class="service-copy">
+            <h3>Ортодонтия</h3>
+            <p>Консультация и лечение у врача-ортодонта.</p>
+            <a class="textlink" href="tel:+79613719890" aria-label="Записаться на приём: Ортодонтия">Записаться на приём <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </article>
+        <article class="service-card" data-reveal>
+          <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#tooth"/></svg></span>
+          <div class="service-copy">
+            <h3>Терапевтическая стоматология</h3>
+            <p>Консультация и лечение зубов на терапевтическом приёме.</p>
+            <a class="textlink" href="tel:+79053724008" aria-label="Записаться на приём: Терапевтическая стоматология">Записаться на приём <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-title">
+      <div class="shell about-layout">
+        <figure class="clinic-photo" data-reveal><img src="assets/clinic-facade-1440.webp" srcset="assets/clinic-facade-768.webp 768w, assets/clinic-facade-1440.webp 899w" sizes="(max-width:760px) 100vw, 52vw" width="899" height="1599" alt="Фасад и вход клиники «Доктор М» со стороны двора" loading="lazy"></figure>
+        <div data-reveal>
+          <h2 id="about-title">О клинике</h2>
+          <p>Стоматологическая поликлиника «Доктор М» находится в Елабуге, на улице Марджани, 2. Здесь лечат зубы и ведут ортодонтический приём.</p>
+          <a class="textlink license-link" href="./documents.html#license-title"><svg class="icon" aria-hidden="true"><use href="#file-text"/></svg><span>Сведения о лицензии</span><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="doctors section" id="doctors" aria-labelledby="doctors-title">
+      <div class="shell">
+        <h2 id="doctors-title" data-reveal>Врачи и расписание</h2>
+        <div class="doctor-grid">
+        <article class="doctor" data-reveal>
+          <div class="doctor-portrait doctor-portrait--valeeva">
+            <img src="./assets/doctor-valeeva.webp" width="1100" height="1920" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="doctor-copy">
+            <h3>Валеева Айгуль Альбертовна</h3>
+            <p class="doctor-role">Врач-ортодонт</p>
+            <p class="doctor-schedule"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg><span>09:00–13:00. Дни приёма уточняйте при записи.</span></p>
+            <a class="btn primary" href="tel:+79613719890" aria-label="Записаться на приём к врачу: Валеева Айгуль Альбертовна"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg>Записаться на приём</a>
+          </div>
+        </article>
+        <article class="doctor" data-reveal>
+          <div class="doctor-portrait doctor-portrait--yunusova">
+            <img src="./assets/doctor-yunusova.webp" width="950" height="1213" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="doctor-copy">
+            <h3>Юнусова Марзия Хузахметовна</h3>
+            <p class="doctor-role">Директор клиники · терапевтический приём</p>
+            <p class="doctor-schedule"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg><span>09:00–17:00. Обед: 12:00–13:00.</span></p>
+            <a class="btn primary" href="tel:+79053724008" aria-label="Записаться на приём к врачу: Юнусова Марзия Хузахметовна"><svg class="icon" aria-hidden="true"><use href="#calendar-days"/></svg>Записаться на приём</a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+    <section class="booking section" id="booking" aria-labelledby="booking-title">
+      <div class="shell booking-layout" data-reveal>
+        <div>
+          <h2 id="booking-title">Запись на приём</h2>
+          <p>Выберите направление и позвоните для записи.</p>
+        </div>
+        <div class="booking-actions">
+          <a class="btn outline" href="tel:+78555795729"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Общая запись</a>
+          <a class="btn outline" href="tel:+79613719890"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Запись к ортодонту</a>
+        </div>
+      </div>
+    </section>
+    <section class="contacts section" id="contacts" aria-labelledby="contacts-title">
+      <div class="shell contacts-layout">
+        <div class="contact-copy" data-reveal>
+          <h2 id="contacts-title">Контакты</h2>
+          <dl class="contact-details">
+            <dt><svg class="icon" aria-hidden="true"><use href="#map-pin"/></svg>Адрес</dt>
+            <dd>Республика Татарстан, г. Елабуга, ул. Марджани, д. 2</dd>
+            <dt><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>График работы</dt>
+            <dd>Пн–пт: 09:00–18:00<br>Обед: 12:00–13:00</dd>
+            <dt><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Телефоны</dt>
+            <dd class="contact-phones">
+              <a href="tel:+78555795729" aria-label="Общая запись: +7 (85557) 9-57-29">+7 (85557) 9-57-29</a>
+              <a href="tel:+79053724008" aria-label="Терапевтический приём: +7 (905) 372-40-08">+7 (905) 372-40-08</a>
+              <a href="tel:+79613719890" aria-label="Запись к ортодонту: +7 (961) 371-98-90">+7 (961) 371-98-90</a>
+            </dd>
+          </dl>
+          <a class="btn primary route-link" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~55.773697%2C52.003553" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#navigation"/></svg>Построить маршрут</a>
+        </div>
+        <div class="contact-map" data-reveal>
+          <div class="map">
+          <span class="clinic-pin map-preview-pin" aria-hidden="true"></span>
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+          <div class="street-map" aria-label="Карта проезда к клинике Доктор М" role="region" hidden></div>
+          <button class="map-touch" type="button" aria-pressed="false" hidden>Управлять картой</button>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="shell">
+      <div class="footer-layout">
+        <a href="#top" class="brand"><svg class="icon" aria-hidden="true"><use href="#tooth"/></svg>Доктор М</a>
+        <nav class="footer-nav" aria-label="Разделы сайта в подвале">
+          <a href="#services">Услуги</a>
+        <a href="#about">О клинике</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#contacts">Контакты</a>
+        </nav>
+        <div class="footer-location">
+          <a href="#contacts"><svg class="icon" aria-hidden="true"><use href="#map-pin"/></svg>Елабуга, ул. Марджани, 2</a>
+          <span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Пн–пт: 09:00–18:00</span>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>ООО «Стоматологическая поликлиника „Доктор М“»<br>ИНН 1646018029 · КПП 164601001 · ОГРН 1051655086042</p>
+        <a class="textlink" href="./documents.html">Документы и сведения об организации</a>
+      </div>
+      <p class="medical-warning">Имеются противопоказания. Необходима консультация специалиста</p>
+    </div>
+  </footer>
+  <script src="./assets/clinic-reveal.js" defer></script>
+  <script src="./assets/clinic-map.js" defer></script>
+</body>
+</html>
